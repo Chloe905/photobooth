@@ -1,0 +1,8 @@
+{
+  "welcome": "୨୧ 歡迎 ୨୧",
+  "start": "開始",
+  "insert_coin": "投幣",
+  "@welcome": {"description": "歡迎標語"},
+  "@start": {"description": "開始按鈕"},
+  "@insert_coin": {"description": "投幣提示"}
+}

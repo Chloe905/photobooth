@@ -1,0 +1,8 @@
+{
+  "welcome": "୨୧ ようこそ ୨୧",
+  "start": "スタート",
+  "insert_coin": "コインを入れる",
+  "@welcome": {"description": "歓迎バナー"},
+  "@start": {"description": "開始ボタン"},
+  "@insert_coin": {"description": "コイン投入の案内"}
+}
