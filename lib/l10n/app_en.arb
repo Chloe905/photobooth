@@ -1,0 +1,8 @@
+{
+  "welcome": "୨୧ WELCOME ୨୧",
+  "start": "START",
+  "insert_coin": "Insert Coin",
+  "@welcome": {"description": "Welcome banner"},
+  "@start": {"description": "Start button"},
+  "@insert_coin": {"description": "Coin prompt"}
+}
