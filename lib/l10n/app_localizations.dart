@@ -112,8 +112,26 @@ abstract class AppLocalizations {
   /// Coin prompt
   ///
   /// In en, this message translates to:
+  /// **'Count Coin'**
+  String get count_coin;
+
+  /// Insert Coin buttom
+  ///
+  /// In en, this message translates to:
   /// **'Insert Coin'**
   String get insert_coin;
+
+  /// Photo Placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'Placeholder'**
+  String get placeholder;
+
+  /// Photo Filter
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get filter;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

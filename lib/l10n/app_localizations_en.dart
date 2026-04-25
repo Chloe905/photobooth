@@ -15,5 +15,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get start => 'START';
 
   @override
+  String get count_coin => 'Number of Coins';
+
+  @override
   String get insert_coin => 'Insert Coin';
+
+  @override
+  String get placeholder => 'Placeholder';
+
+  @override
+  String get filter => 'Filter';
 }
