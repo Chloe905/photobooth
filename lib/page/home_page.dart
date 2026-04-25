@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:photobooth/l10n/app_localizations.dart';
+import 'package:photobooth/page/camera_page.dart';
 
+// 啟動 App
 void main() {
   runApp(const PhotoBoothApp());
 }
 
+// 全域設定
 class PhotoBoothApp extends StatefulWidget {
   const PhotoBoothApp({super.key});
 
@@ -14,7 +17,7 @@ class PhotoBoothApp extends StatefulWidget {
 }
 
 class _PhotoBoothAppState extends State<PhotoBoothApp> {
-  Locale currentLocale = const Locale("en");
+  Locale currentLocale = const Locale("zh");
 
   void changeLocale(Locale locale) {
     setState(() {
@@ -24,10 +27,16 @@ class _PhotoBoothAppState extends State<PhotoBoothApp> {
 
   @override
   Widget build(BuildContext context) {
+    // 整個 App 外殼
     return MaterialApp(
       key: ValueKey(currentLocale.languageCode),
       debugShowCheckedModeBanner: false,
       locale: currentLocale,
+
+      localeResolutionCallback: (deviceLocale, supportedLocales) {
+        return currentLocale;
+      },
+
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
@@ -35,14 +44,12 @@ class _PhotoBoothAppState extends State<PhotoBoothApp> {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      home: PhotoBoothHome(
-        currentLocale: currentLocale,
-        onLocaleChange: changeLocale,
-      ),
+      home: const CameraPage(),
     );
   }
 }
 
+// 真正畫面
 class PhotoBoothHome extends StatefulWidget {
   final Locale currentLocale;
   final Function(Locale) onLocaleChange;
@@ -60,10 +67,22 @@ class PhotoBoothHome extends StatefulWidget {
 class PhotoBoothHomeState extends State<PhotoBoothHome> {
   int coins = 0;
 
+  @override
+  void initState() {
+    super.initState();
+  }
+
   void insertCoin() {
     setState(() {
       coins++;
     });
+  }
+
+  void openCamera() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const CameraPage()),
+    );
   }
 
   @override
@@ -71,25 +90,48 @@ class PhotoBoothHomeState extends State<PhotoBoothHome> {
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
 
+    // build()：畫整個 UI
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+
         actions: [
-          DropdownButton<Locale>(
-            value: widget.currentLocale,
-            underline: Container(),
-            icon: const Icon(Icons.language, color: Colors.black),
-            onChanged: (Locale? newLocale) {
-              if (newLocale != null) {
-                widget.onLocaleChange(newLocale);
-              }
-            },
-            items: const [
-              DropdownMenuItem(value: Locale("en"), child: Text("EN")),
-              DropdownMenuItem(value: Locale("zh"), child: Text("中文")),
-              DropdownMenuItem(value: Locale("ja"), child: Text("日本語")),
-            ],
+          Container(
+            width: 120, // 👈 關鍵：固定整組寬度
+            alignment: Alignment.centerRight,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  widget.currentLocale.languageCode == "en"
+                      ? "English"
+                      : widget.currentLocale.languageCode == "zh"
+                      ? "中文"
+                      : "にほんご",
+                  style: const TextStyle(
+                    color: Colors.black,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+
+                IconButton(
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(),
+                  icon: const Icon(Icons.language, color: Colors.black),
+                  onPressed: () {
+                    final nextLocale = widget.currentLocale.languageCode == "en"
+                        ? const Locale("zh")
+                        : widget.currentLocale.languageCode == "zh"
+                        ? const Locale("ja")
+                        : const Locale("en");
+
+                    widget.onLocaleChange(nextLocale);
+                  },
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -126,25 +168,13 @@ class PhotoBoothHomeState extends State<PhotoBoothHome> {
                   ),
                   const SizedBox(height: 10),
 
-                  // Camera
                   Expanded(
                     flex: 4,
-                    child: Container(
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(width: 4, color: Colors.pink),
-                      ),
-                      child: const Center(
-                        child: Text(
-                          "Camera Screen",
-                          style: TextStyle(fontSize: 18),
-                        ),
-                      ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(20),
+                      child: const CameraPage(),
                     ),
                   ),
-                  const SizedBox(height: 10),
 
                   // Buttons
                   Expanded(
@@ -152,29 +182,35 @@ class PhotoBoothHomeState extends State<PhotoBoothHome> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
+                        const SizedBox(width: 20),
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.pink,
+                            foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 20,
                               vertical: 10,
                             ),
                           ),
                           onPressed: () {},
-                          child: Text(AppLocalizations.of(context)!.start),
+                          child: Text(
+                            AppLocalizations.of(context)!.start,
+                            style: TextStyle(fontSize: 18),
+                          ),
                         ),
                         const SizedBox(width: 20),
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.blue,
+                            foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 20,
                               vertical: 10,
                             ),
                           ),
                           onPressed: () {},
-                          child: const Text(
-                            "MODE",
+                          child: Text(
+                            AppLocalizations.of(context)!.filter,
                             style: TextStyle(fontSize: 18),
                           ),
                         ),
@@ -191,9 +227,7 @@ class PhotoBoothHomeState extends State<PhotoBoothHome> {
                       children: [
                         FittedBox(
                           fit: BoxFit.scaleDown,
-                          child: Text(
-                            AppLocalizations.of(context)!.insert_coin,
-                          ),
+                          child: Text(AppLocalizations.of(context)!.count_coin),
                         ),
                         const SizedBox(height: 8),
                         Container(
@@ -217,7 +251,9 @@ class PhotoBoothHomeState extends State<PhotoBoothHome> {
                         ElevatedButton.icon(
                           onPressed: insertCoin,
                           icon: const Icon(Icons.monetization_on),
-                          label: const Text("Insert Coin"),
+                          label: Text(
+                            AppLocalizations.of(context)!.insert_coin,
+                          ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.amber,
                           ),
@@ -226,7 +262,7 @@ class PhotoBoothHomeState extends State<PhotoBoothHome> {
                     ),
                   ),
 
-                  // Photo slot
+                  // Placeholder
                   Expanded(
                     flex: 1,
                     child: Container(
@@ -235,9 +271,9 @@ class PhotoBoothHomeState extends State<PhotoBoothHome> {
                         color: Colors.grey[800],
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Center(
+                      child: Center(
                         child: Text(
-                          "Photo Slot",
+                          AppLocalizations.of(context)!.placeholder,
                           style: TextStyle(color: Colors.white),
                         ),
                       ),

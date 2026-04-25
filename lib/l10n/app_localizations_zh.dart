@@ -15,5 +15,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get start => '開始';
 
   @override
+  String get count_coin => '金幣數量';
+
+  @override
   String get insert_coin => '投幣';
+
+  @override
+  String get placeholder => '照片區';
+
+  @override
+  String get filter => '濾鏡';
 }

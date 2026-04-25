@@ -15,5 +15,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get start => 'スタート';
 
   @override
-  String get insert_coin => 'コインを入れる';
+  String get count_coin => 'コイン数';
+
+  @override
+  String get insert_coin => 'コイン投入';
+
+  @override
+  String get placeholder => '写真枠';
+
+  @override
+  String get filter => 'フィルター';
 }
